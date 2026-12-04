@@ -4,39 +4,46 @@ metadata:
   name:  sandbox-deployment
   labels:
     name:  sandbox-deployment
-spec:
+# IT IS IMPORTANT TO NOTE THAT THE IMAGE NAME IS SET TO "sandbox:latest" IN THIS DEPLOYMENT.
   replicas: 1
   selector:
     matchLabels:
       app: sandbox
+
   template:
     metadata:
       labels:
         app: sandbox
     spec:
+      serviceAccountName: resource-manager
+
       containers:
       - image:  sandbox:latest
         imagePullPolicy: IfNotPresent
         name:  main-sandbox-container
+
         resources:
-          limits: 
+          limits:
             cpu: "500m"
             memory: "400Mi"
           requests:
             cpu: "250m"
             memory: "200Mi"
+
         livenessProbe: 
           httpGet:
-            path: /api/sandbox/health
+            path: /api/sandbox/livez
             port: 3000
-          initialDelaySeconds: 90 
-          timeoutSeconds: 10
+          initialDelaySeconds: 90 # Wait 90 seconds before performing the first probe
+          timeoutSeconds: 10 # Timeout for the probe to complete
+
         readinessProbe: 
           httpGet:
             path: /api/sandbox/health
             port: 3000
-          initialDelaySeconds: 30
-          timeoutSeconds: 10      
+          initialDelaySeconds: 30 # Wait 30 seconds before performing the first probe
+          timeoutSeconds: 10 # Timeout for the probe to complete
+
         ports:
         - containerPort:  3000
           name:  main-sandbox
