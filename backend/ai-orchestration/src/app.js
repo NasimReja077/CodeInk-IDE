@@ -14,7 +14,7 @@ app.get("/api/status/healthz", (req, res) => {
     res.status(200).json({ status: "ok" });
 })
 
-app.use('/api/ai/agents', agentRouter);
+app.use('/api/ai', agentRouter);
 
 export default app;
 
