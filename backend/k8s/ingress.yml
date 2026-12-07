@@ -32,7 +32,23 @@ spec:
             name: ai-service
             port: 
               number: 80
-              
+
+      - pathType: Prefix
+        path: "/api/sandbox/agent"
+        backend:
+          service:
+            name: router-service
+            port:
+              number: 80
+      
+      - pathType: Prefix
+        path: "/api/sandbox/preview"
+        backend:
+          service:
+            name: router-service
+            port:
+              number: 80
+          
   - http:
       paths:
       # Main Host - sandbox API
@@ -43,7 +59,6 @@ spec:
             name: sandbox-service
             port:
               number: 80
-      
       
       - path: "/" 
         pathType: Prefix
