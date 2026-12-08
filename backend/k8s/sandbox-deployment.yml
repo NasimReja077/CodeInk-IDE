@@ -34,8 +34,26 @@ metadata:
           httpGet:
             path: /api/sandbox/livez
             port: 3000
-          initialDelaySeconds: 90 # Wait 90 seconds before performing the first probe
+          initialDelaySeconds: 30 # Wait 90 seconds before performing the first probe
           timeoutSeconds: 10 # Timeout for the probe to complete
+          env:
+          - name: REDIS_URL
+            valueFrom:
+              secretKeyRef:
+                name: database
+                key: REDIS_URL
+
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: jwt
+                key: JWT_SECRET
+                
+          - name: MONGO_URI
+            valueFrom:
+              secretKeyRef:
+                name: database
+                key: SANDBOX
 
         readinessProbe: 
           httpGet:
