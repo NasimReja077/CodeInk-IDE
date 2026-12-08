@@ -14,6 +14,16 @@ metadata:
     nginx.ingress.kubernetes.io/affinity: "cookie"
     # Name of the cookie used for session affinity
     nginx.ingress.kubernetes.io/session-cookie-name: "route"
+    # / Path for which the session cookie is valid
+    nginx.ingress.kubernetes.io/session-cookie-path: "/"
+
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+
+    nginx.ingress.kubernetes.io/cors-allow-origin: "http://localhost:5173"
+
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
+    
+    nginx.ingress.kubernetes.io/cors-allow-methods: "PUT, GET, POST, OPTIONS, DELETE"
 
   labels:
     app.kubernetes.io/name: codeink-ingress
@@ -67,6 +77,16 @@ spec:
             name: sandbox-service
             port:
               number: 80
+
+      - http:
+        paths:
+        - pathType: Prefix
+          path: "/api/auth"
+          backend:
+            service:
+              name: auth-service
+              port: 
+                number: 80
 
       # Preview Subdomain Host - router API
       - host: "*.preview.localhost"
