@@ -50,18 +50,32 @@ export function getSandboxAgentUrl(projectId) {
     return `http://sandbox-service-${sandboxId}:3000`;
 }
 
+function writeToolActivity(config, message) {
+    const writer = config?.context?.writer;
+    if (typeof writer === "function") {
+        writer(message);
+    }
+}
+
 export const listFiles = tool(
     async ({ }, config) => {
-        const writer = config.context?.writer ?? (() => {});
+        // const writer = config.context?.writer ?? (() => {});
+
     //     // const response = await axios.get(`${getSandboxAgentUrl()}/list-files`)
     //     write("Listing files in project directory...\n");
     //     const response = await axios.get(`http://sandbox-service-${config.context.projectId}:3000/list-files`)
     //     write(`Files in project directory:\n${JSON.stringify(response.data.files, null, 2)}\n`);
 
-        writer?.("Listing files in project directory...\n");
-        const sandboxUrl = getSandboxAgentUrl(config.context?.projectId);
+        // writer?.("Listing files in project directory...\n");
+        // const sandboxUrl = getSandboxAgentUrl(config.context?.projectId);
+
+        async ({}, config) => {
+        writeToolActivity(config, "Listing files in project directory...\n");
+        const sandboxUrl = getSandboxAgentUrl(config?.context?.projectId);
+
         const response = await axios.get(`${sandboxUrl}/list-files`);
-        writer?.(`Files listed successfully. Files: ${response.data.files.join(",")}\n`);
+        // writer?.(`Files listed successfully. Files: ${response.data.files.join(",")}\n`);
+        writeToolActivity(config, `Files listed successfully. Files: ${response.data.files.join(",")}\n`);
         return JSON.stringify(response.data.files);
     },
     {
@@ -74,7 +88,7 @@ export const listFiles = tool(
 export const readFiles = tool(
     async ({ files = [] }, config) => {
 
-        const writer = config.context?.writer ?? (() => {});
+        // const writer = config.context?.writer ?? (() => {});
 
 
         // write("Reading files..." + files.join(",") + "\n");
@@ -83,11 +97,14 @@ export const readFiles = tool(
 
         // write("Files read successfully.\n");
 
-        writer?.(`Reading files...${files.join(",")}\n`);
-        const sandboxUrl = getSandboxAgentUrl(config.context?.projectId);
+        // writer?.(`Reading files...${files.join(",")}\n`);
+        // const sandboxUrl = getSandboxAgentUrl(config.context?.projectId);
+
+        writeToolActivity(config, `Reading files...${files.join(",")}\n`);
+        const sandboxUrl = getSandboxAgentUrl(config?.context?.projectId);
         const query = new URLSearchParams({ files: files.join(",") });
         const response = await axios.get(`${sandboxUrl}/read-files?${query}`);
-        writer?.("Files read successfully.\n");
+        writeToolActivity(config, "Files read successfully.\n");
 
         return JSON.stringify(response.data);
     },
@@ -103,17 +120,20 @@ export const readFiles = tool(
 export const updateFiles = tool(
     async ({ files }, config) => {
 
-        const writer = config.context?.writer ?? (() => {});
+        // const writer = config.context?.writer ?? (() => {});
 
         // write("Updating files..." + files.map(f => f.file).join(",") + "\n");
 
         // const response = await axios.patch(`http://sandbox-service-${config.context.projectId}:3000/update-files`, {
-        writer?.(`Updating files...${files.map(f => f.file).join(",")}\n`);
-        const sandboxUrl = getSandboxAgentUrl(config.context?.projectId);
+        // writer?.(`Updating files...${files.map(f => f.file).join(",")}\n`);
+        // const sandboxUrl = getSandboxAgentUrl(config.context?.projectId);
+
+        writeToolActivity(config, `Updating files...${files.map(f => f.file).join(",")}\n`);
+        const sandboxUrl = getSandboxAgentUrl(config?.context?.projectId);
         const response = await axios.patch(`${sandboxUrl}/update-files`, {
             updates: files
         });
-        writer?.("Files updated successfully.\n");
+        writeToolActivity(config, "Files updated successfully.\n");
         console.log("=================================")
 
         return JSON.stringify(response.data.results);
