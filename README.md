@@ -37,7 +37,7 @@ graph TB
     subgraph External["External Managed Services"]
         MONGO[("MongoDB Atlas\n3 databases:\nauth / sandbox / ai")]
         REDIS[("Redis (RedisLabs)\nSandbox TTL keys\n120s expiry")]
-        MQ[("RabbitMQ (CloudAMQP)\nauth_notification_queue")]
+        MQ[("RabbitMQ (CloudAMQP)\nemail_queue")]
         MISTRAL["MistralAI API\nmistral-large-latest"]
     end
 
@@ -62,3 +62,30 @@ graph TB
     AI --> MISTRAL
 
     REDIS -->|"keyspace expiry event"| SANDBOX
+
+
+
+
+    sequenceDiagram
+    actor User
+    participant FE as Frontend (SplashScreen)
+    participant ING as Nginx Ingress
+    participant SB as Sandbox Server
+    participant K8S as Kubernetes API
+    participant RD as Redis
+
+    User->>FE: Click "Create Sandbox"
+    FE->>ING: POST /api/sandbox/start
+    ING->>SB: (routes via ClusterIP)
+    SB->>SB: Generate UUID v7 → sandboxId
+    par K8s + Redis
+        SB->>K8S: createNamespacedPod(sandbox-pod-{id})
+        SB->>K8S: createNamespacedService(sandbox-service-{id})
+        SB->>RD: SET sandbox:{id} '{"status":"active"}' EX 120
+    end
+    K8S-->>SB: Pod & Service created
+    RD-->>SB: OK
+    SB-->>FE: 201 { sandboxId, previewUrl: "http://{id}.preview.localhost" }
+    FE->>FE: setSandbox({ sandboxId, previewUrl, agentBase })
+    FE->>FE: Render IDE layout
+
