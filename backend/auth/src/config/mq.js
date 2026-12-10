@@ -1,34 +1,55 @@
-import amqplib from 'amqplib';
+import amqplib from "amqplib";
 
-const QUEUE = 'auth_notification_queue';
+export const EMAIL_QUEUE = "email_queue";
+let connection;
+let channel;
 
-// const connection = await amqplib.connect(process.env.RABBITMQ_URL);
-let channelPromise;
+const getChannel = async () => {
+  if (channel) return channel;
+  if (!process.env.RABBITMQ_URL) throw new Error("RABBITMQ_URL is not configured");
 
-// const channel = await connection.createChannel();
-// await channel.assertQueue(QUEUE, { durable: true });
+  try {
+    connection = await amqplib.connect(process.env.RABBITMQ_URL);
+    channel = await connection.createConfirmChannel();
+    await channel.assertQueue(EMAIL_QUEUE, { durable: true });
+    connection.once("close", () => {
+      connection = undefined;
+      channel = undefined;
+    });
+    connection.on("error", (error) => {
+      console.error("Auth RabbitMQ connection error:", error.message);
+    });
+    return channel;
+  } catch (error) {
+    channel = undefined;
+    if (connection) await connection.close().catch(() => {});
+    connection = undefined;
+    throw error;
+  }
+};
 
-async function getChannel() {
-    if (!channelPromise) {
-        channelPromise = (async () => {
-            const connection = await amqplib.connect(process.env.RABBITMQ_URL);
-            const channel = await connection.createChannel();
-            await channel.assertQueue(QUEUE, { durable: true });
-            return channel;
-        })().catch((error) => {
-            channelPromise = undefined;
-            throw error;
-        });
-    }
-
-    return channelPromise;
-}
-
-export async function sendAuthNotification(message) {
-    const channel = await getChannel();
-    return channel.sendToQueue(
-        QUEUE,
-        Buffer.from(JSON.stringify(message)),
-        { persistent: true }
+export const publishEmailJob = async (job) => {
+  const activeChannel = await getChannel();
+  await new Promise((resolve, reject) => {
+    activeChannel.sendToQueue(
+      EMAIL_QUEUE,
+      Buffer.from(JSON.stringify(job)),
+      {
+        persistent: true,
+        contentType: "application/json",
+        messageId: job.id,
+        priority: Number(job.priority) || 1,
+      },
+      (error) => (error ? reject(error) : resolve()),
     );
-}
+  });
+};
+
+export const closeAuthQueue = async () => {
+  const activeChannel = channel;
+  const activeConnection = connection;
+  channel = undefined;
+  connection = undefined;
+  if (activeChannel) await activeChannel.close();
+  if (activeConnection) await activeConnection.close();
+};
