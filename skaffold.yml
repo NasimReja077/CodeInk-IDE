@@ -8,7 +8,7 @@ build:
   artifacts:
   
   - image: ai-orchestration
-    context: ai-orchestration
+    context: backend/ai-orchestration
     docker:
       dockerfile: dockerfile
     sync:
@@ -17,7 +17,7 @@ build:
 
   
   - image: auth
-    context: auth
+    context: backend/auth
     docker:
       dockerfile: dockerfile
     sync:
@@ -26,7 +26,7 @@ build:
 
 
   - image: notification
-    context: notification
+    context: backend/notification
     docker:
       dockerfile: dockerfile
     sync:
@@ -35,41 +35,41 @@ build:
 
 
   - image: agent
-    context: sandbox/agent
+    context: backend/sandbox/agent
     docker:
       dockerfile: dockerfile
 
   - image: router
-    context: sandbox/router
+    context: backend/sandbox/router
     docker:
       dockerfile: dockerfile
 
   - image: sandbox
-    context: sandbox/server
+    context: backend/sandbox/server
     docker:
       dockerfile: dockerfile
 
   - image: template
-    context: sandbox/template
+    context: backend/sandbox/template
     docker:
       dockerfile: dockerfile
   
   - image: sync-agent
-    context: sandbox/sync-agent
+    context: backend/sandbox/sync-agent
     docker:
       dockerfile: dockerfile
 
 manifests:
   rawYaml:
-    - k8s/ai-deployment.yml
-    - k8s/ai-service.yml
-    - k8s/sandbox-deployment.yml
-    - k8s/sandbox-service.yml
-    - k8s/auth-deployment.yml
-    - k8s/auth-service.yml
-    - k8s/ingress.yml
-    - k8s/notification-deployment.yml
-    - k8s/notification-service.yml
-    - k8s/router-deployment.yml
-    - k8s/router-service.yml
-    - k8s/rbac.yml
+    - backend/k8s/ai-deployment.yml
+    - backend/k8s/ai-service.yml
+    - backend/k8s/sandbox-deployment.yml
+    - backend/k8s/sandbox-service.yml
+    - backend/k8s/auth-deployment.yml
+    - backend/k8s/auth-service.yml
+    - backend/k8s/ingress.yml
+    - backend/k8s/notification-deployment.yml
+    - backend/k8s/notification-service.yml
+    - backend/k8s/router-deployment.yml
+    - backend/k8s/router-service.yml
+    - backend/k8s/rbac.yml
