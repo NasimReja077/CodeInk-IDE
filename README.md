@@ -1,10 +1,44 @@
-CodeInk-IDE is a browser-based cloud IDE that provisions isolated, per-user React + Vite sandbox environments on demand inside a Kubernetes cluster. Each sandbox runs as a dedicated pod pre-loaded with a starter template; users interact with a VS Code–style UI that includes a live preview pane, a file explorer, an integrated terminal, and an AI chat panel powered by Mistral Large via LangChain/LangGraph. The AI agent reads, creates, and updates files directly inside the running pod in real time, triggering Vite's HMR so changes appear instantly in the preview without a full reload.
+# CodeInk — AI-Powered Cloud Sandbox IDE
 
-Target users: Frontend developers, students, and educators who want a zero-setup coding environment with AI assistance — no local install required.
+![Node.js](https://img.shields.io/badge/Node.js-20-339933?logo=node.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-1.28+-326CE5?logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-multi--stage-2496ED?logo=docker&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-cloud-DC382D?logo=redis&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-CloudAMQP-FF6600?logo=rabbitmq&logoColor=white)
+![MistralAI](https://img.shields.io/badge/MistralAI-mistral--large--latest-FF7000)
+![LangChain](https://img.shields.io/badge/LangChain-LangGraph-1C3C3C?logo=langchain)
+![License](https://img.shields.io/badge/license-ISC-blue)
+![Build](https://img.shields.io/badge/build-skaffold-00ADD8)
 
-Core value proposition: Spin up a production-quality React sandbox in one click, describe what you want to build in plain English, and watch the AI write and hot-reload the code while you observe it live in the same browser tab.
+---
 
+## Table of Contents
 
+- [CodeInk — AI-Powered Cloud Sandbox IDE](#codeink--ai-powered-cloud-sandbox-ide)
+  - [Table of Contents](#table-of-contents)
+  - [1. Executive Summary](#1-executive-summary)
+  - [2. High-Level Architecture Diagram](#2-high-level-architecture-diagram)
+  - [3. Microservices Breakdown](#3-microservices-breakdown)
+    - [3.1 Auth Service](#31-auth-service)
+
+---
+
+## 1. Executive Summary
+
+**FrontendForge** is a browser-based cloud IDE that provisions isolated, per-user React + Vite sandbox environments on demand inside a Kubernetes cluster. Each sandbox runs as a dedicated pod pre-loaded with a starter template; users interact with a VS Code–style UI that includes a live preview pane, a file explorer, an integrated terminal, and an AI chat panel powered by **Mistral Large** via LangChain/LangGraph. The AI agent reads, creates, and updates files directly inside the running pod in real time, triggering Vite's HMR so changes appear instantly in the preview without a full reload.
+
+**Target users:** Frontend developers, students, and educators who want a zero-setup coding environment with AI assistance — no local install required.
+
+**Core value proposition:** Spin up a production-quality React sandbox in one click, describe what you want to build in plain English, and watch the AI write and hot-reload the code while you observe it live in the same browser tab.
+
+---
+
+## 2. High-Level Architecture Diagram
+
+```mermaid
 graph TB
     subgraph Browser["Browser (React + Vite frontend)"]
         UI["IDE UI\n(SplashScreen / FileExplorer /\nPreviewFrame / Terminal / AiChat)"]
@@ -37,7 +71,7 @@ graph TB
     subgraph External["External Managed Services"]
         MONGO[("MongoDB Atlas\n3 databases:\nauth / sandbox / ai")]
         REDIS[("Redis (RedisLabs)\nSandbox TTL keys\n120s expiry")]
-        MQ[("RabbitMQ (CloudAMQP)\nemail_queue")]
+        MQ[("RabbitMQ (CloudAMQP)\nauth_notification_queue")]
         MISTRAL["MistralAI API\nmistral-large-latest"]
     end
 
@@ -62,30 +96,40 @@ graph TB
     AI --> MISTRAL
 
     REDIS -->|"keyspace expiry event"| SANDBOX
+```
 
+---
 
+## 3. Microservices Breakdown
 
+### 3.1 Auth Service
 
-    sequenceDiagram
-    actor User
-    participant FE as Frontend (SplashScreen)
-    participant ING as Nginx Ingress
-    participant SB as Sandbox Server
-    participant K8S as Kubernetes API
-    participant RD as Redis
+| Field | Value |
+|---|---|
+| **Directory** | `auth/` |
+| **Responsibility** | Google OAuth 2.0 login, JWT issuance, user record persistence, login-event notification dispatch |
+| **Language / Runtime** | Node.js 20 / ES Modules |
+| **Framework** | Express 5 |
+| **Port** | 3000 |
+| **Dockerfile** | `auth/dockerfile` — `node:20-alpine` |
+| **K8s Deployment** | `k8s/auth-deployment.yml` (1 replica) |
+| **K8s Service** | `k8s/auth-service.yml` (ClusterIP, port 80 → 3000) |
 
-    User->>FE: Click "Create Sandbox"
-    FE->>ING: POST /api/sandbox/start
-    ING->>SB: (routes via ClusterIP)
-    SB->>SB: Generate UUID v7 → sandboxId
-    par K8s + Redis
-        SB->>K8S: createNamespacedPod(sandbox-pod-{id})
-        SB->>K8S: createNamespacedService(sandbox-service-{id})
-        SB->>RD: SET sandbox:{id} '{"status":"active"}' EX 120
-    end
-    K8S-->>SB: Pod & Service created
-    RD-->>SB: OK
-    SB-->>FE: 201 { sandboxId, previewUrl: "http://{id}.preview.localhost" }
-    FE->>FE: setSandbox({ sandboxId, previewUrl, agentBase })
-    FE->>FE: Render IDE layout
+**Dependencies:**
+- MongoDB Atlas (`AUTH_MONGO_URI`) — persists user documents
+- RabbitMQ (`RABBITMQ_URL`) — publishes login events to `auth_notification_queue`
+- Google OAuth (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) — via `passport-google-oauth20`
+- JWT (`JWT_SECRET`) — signs 1-hour access tokens, delivered as `httpOnly` cookies
 
+**API Surface:**
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/auth/google` | Initiates Google OAuth redirect |
+| `GET` | `/api/auth/google/callback` | OAuth callback; upserts user, issues JWT cookie, redirects to `/` |
+| `GET` | `/_status/healthz` | Liveness probe → `{ status: 'ok' }` |
+| `GET` | `/_status/readyz` | Readiness probe → `{ status: 'ready' }` |
+
+**Key packages:** `passport`, `passport-google-oauth20`, `jsonwebtoken`, `mongoose`, `amqplib`, `cookie-parser`, `morgan`
+
+---
