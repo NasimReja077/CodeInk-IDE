@@ -1,28 +1,33 @@
-import express from 'express';
-import morgan from 'morgan';
-import agentRouter from './routes/agent.routes.js';
+import express from "express";
+import morgan from "morgan";
+import helmet from "helmet";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import agentRouter from "./routes/agent.routes.js";
+import { env } from "./config/env.js";
+import {
+    invalidJsonHandler,
+    notFound,
+    errorHandler,
+} from "./middlewares/error.middleware.js";
 
 const app = express();
 
-// Middleware
-app.use(morgan('dev'));
+app.disable("x-powered-by");
+app.use(helmet());
+app.use(cors({ origin: env.corsOrigins, credentials: true }));
+app.use(morgan(env.nodeEnv === "production" ? "combined" : "dev"));
+app.use(cookieParser());
 app.use(express.json());
-
-// Routes
 
 app.get("/api/status/healthz", (req, res) => {
     res.status(200).json({ status: "ok" });
-})
-
-app.use('/api/ai', agentRouter);
-
-app.use((error, req, res, next) => {
-    if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
-        return res.status(400).json({ error: "Invalid JSON request body" });
-    }
-
-    next(error);
 });
 
-export default app;
+app.use("/api/ai", agentRouter);
 
+app.use(invalidJsonHandler);
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

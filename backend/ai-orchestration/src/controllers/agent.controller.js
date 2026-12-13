@@ -5,7 +5,7 @@ import {
     streamAgentRun,
     describeAgentError,
 } from "../services/stream.service.js";
-import { AppError } from "../utils/errors.js";
+import { AppError } from "../utils/AppError.js";
 
 const activeRuns = new Set();
 
