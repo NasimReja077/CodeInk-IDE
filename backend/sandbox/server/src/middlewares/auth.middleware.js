@@ -1,17 +1,19 @@
-import { verifyToken } from "../utils.js";
+import jwt from "jsonwebtoken";
+import { env } from "../config/env.js";
+import { AppError } from "../utils/errors.js";
 
 export function authMiddleware(req, res, next) {
-    const token = req.cookies.token || req.headers[ 'authorization' ]?.split(' ')[ 1 ];
+    const token =
+        req.cookies?.accessToken ||
+        req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
+    if (!token) return next(new AppError(401, "unauthenticated", "Please sign in."));
 
-    if (!token) {
-        return res.status(401).json({ message: 'Authentication token is missing' });
+    try {
+        const payload = jwt.verify(token, env.jwtSecret);
+        if (!payload?.id) throw new Error("no id in token");
+        req.user = { id: String(payload.id) };
+        next();
+    } catch {
+        next(new AppError(401, "invalid_token", "Your session expired. Please sign in again."));
     }
-
-    const decoded = verifyToken(token);
-    if (!decoded) {
-        return res.status(401).json({ message: 'Invalid or expired token' });
-    }
-
-    req.user = decoded; // Attach user info to request object
-    next();
 }
