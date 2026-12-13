@@ -1,7 +1,9 @@
 import "dotenv/config";
 import app from './src/app.js';
+import { assertEnv, env } from "./src/config/env.js";
 
+assertEnv();
 
-app.listen(3000, () => {
-    console.log('AI Orchestration server is running on port 3000');
+app.listen(env.port, () => {
+    console.log(`AI Orchestration server is running on port ${env.port}`);
 });
