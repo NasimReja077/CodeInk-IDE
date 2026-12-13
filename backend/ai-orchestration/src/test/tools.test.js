@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { afterEach, test } from "node:test";
-import { getSandboxAgentUrl, listFiles, readFiles, updateFiles } from "../src/agents/tools.js";
+import {
+    getSandboxAgentUrl,
+    listFiles,
+    readFiles,
+    updateFiles,
+} from "../services/sandbox-tools.service.js";
 
 const originalSandboxAgentUrl = process.env.SANDBOX_AGENT_URL;
 const originalSandboxId = process.env.SANDBOX_ID;
