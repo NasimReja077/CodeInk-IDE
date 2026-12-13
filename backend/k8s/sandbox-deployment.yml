@@ -5,6 +5,7 @@ metadata:
   labels:
     name:  sandbox-deployment
 # IT IS IMPORTANT TO NOTE THAT THE IMAGE NAME IS SET TO "sandbox:latest" IN THIS DEPLOYMENT.
+spec:
   replicas: 1
   selector:
     matchLabels:
@@ -18,9 +19,9 @@ metadata:
       serviceAccountName: resource-manager
 
       containers:
-      - image:  sandbox:latest
+      - name:  main-sandbox-container
+        image:  sandbox:latest
         imagePullPolicy: IfNotPresent
-        name:  main-sandbox-container
 
         resources:
           limits:
@@ -36,24 +37,27 @@ metadata:
             port: 3000
           initialDelaySeconds: 30 # Wait 90 seconds before performing the first probe
           timeoutSeconds: 10 # Timeout for the probe to complete
-          env:
-          - name: REDIS_URL
-            valueFrom:
-              secretKeyRef:
-                name: database
-                key: REDIS_URL
+        env:
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: database
+              key: REDIS_URL
 
-          - name: JWT_SECRET
-            valueFrom:
-              secretKeyRef:
-                name: jwt
-                key: JWT_SECRET
-                
-          - name: MONGO_URI
-            valueFrom:
-              secretKeyRef:
-                name: database
-                key: SANDBOX
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: jwt
+              key: JWT_SECRET
+
+        - name: MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              name: database
+              key: SANDBOX
+        envFrom:
+        - configMapRef:
+            name: codeink-config
 
         readinessProbe: 
           httpGet:
@@ -63,5 +67,5 @@ metadata:
           timeoutSeconds: 10 # Timeout for the probe to complete
 
         ports:
-        - containerPort:  3000
+        - containerPort: 3000
           name:  main-sandbox

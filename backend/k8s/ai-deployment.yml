@@ -26,11 +26,59 @@ spec:
             cpu: "500m"
             memory: "256M"
         env:
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: jwt
+                key: JWT_SECRET
+          - name: REDIS_URL
+            valueFrom:
+              secretKeyRef:
+                name: database
+                key: REDIS_URL
+          - name: AI_MONGO_URI
+            valueFrom:
+              secretKeyRef:
+                name: database
+                key: AI
           - name: GOOGLE_API_KEY
             valueFrom:
               secretKeyRef:
                 name: ai-secret
                 key: GOOGLE_API_KEY
+          - name: GROK_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: ai-secret
+                key: GROK_API_KEY
+          - name: OPENROUTER_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: ai-secret
+                key: OPENROUTER_API_KEY
+          - name: NVIDIA_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: ai-secret
+                key: NVIDIA_API_KEY
+          - name: OPENCODE_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: ai-secret
+                key: OPENCODE_API_KEY
+          - name: CLOUDFLARE_API_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: ai-secret
+                key: CLOUDFLARE_API_TOKEN
+          - name: CLOUDFLARE_ACCOUNT_ID
+            valueFrom:
+              secretKeyRef:
+                name: ai-secret
+                key: CLOUDFLARE_ACCOUNT_ID
+        envFrom:
+          - configMapRef:
+              name: codeink-config
         livenessProbe:
           httpGet:
             path: /api/status/healthz

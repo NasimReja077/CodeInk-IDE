@@ -38,29 +38,43 @@ build:
     context: backend/sandbox/agent
     docker:
       dockerfile: dockerfile
+    sync:
+      infer:
+        - "src/**"
 
   - image: router
     context: backend/sandbox/router
     docker:
       dockerfile: dockerfile
+    sync:
+      infer:
+        - "src/**"
 
   - image: sandbox
     context: backend/sandbox/server
     docker:
-      dockerfile: dockerfile
+      dockerfile: Dockerfile
+    sync:
+      infer:
+        - "src/**"
 
   - image: template
     context: backend/sandbox/template
     docker:
-      dockerfile: dockerfile
+      dockerfile: Dockerfile
   
   - image: sync-agent
     context: backend/sandbox/sync-agent
     docker:
       dockerfile: dockerfile
+    sync:
+      infer:
+        - "sync.js"
+        - "src/**"
 
 manifests:
   rawYaml:
+    - backend/k8s/configmap.yml
     - backend/k8s/ai-deployment.yml
     - backend/k8s/ai-service.yml
     - backend/k8s/sandbox-deployment.yml
