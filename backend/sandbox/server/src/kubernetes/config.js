@@ -10,3 +10,6 @@ try {
 }
 
 export const k8sCoreV1Api = kc.makeApiClient(K8sApi.CoreV1Api);
+
+/** The client throws ApiException with a numeric .code. Deleting something that is already gone is fine. */
+export const isNotFound = (err) => err?.code === 404 || err?.statusCode === 404 || err?.response?.status === 404;
