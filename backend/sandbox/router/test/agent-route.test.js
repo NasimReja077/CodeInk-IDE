@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getAgentRoute, getPreviewHmrRoute, getPreviewRoute } from "../src/agent-route.js";
+import {
+    getAgentRoute,
+    getPreviewHmrRoute,
+    getPreviewRoute,
+} from "../src/utils/route-parser.js";
 
 test("routes sandbox agent HTTP requests to the matching service path", () => {
     assert.deepEqual(
