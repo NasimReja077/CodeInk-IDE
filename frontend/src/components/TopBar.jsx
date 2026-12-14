@@ -80,3 +80,41 @@ export default function TopBar({ sandboxId, activeTab, onTabChange, status }) {
     </header>
   )
 }
+
+
+
+import { useDispatch, useSelector } from "react-redux";
+import { ArrowLeft } from "lucide-react";
+import clsx from "clsx";
+import { tabChanged } from "../app/uiSlice";
+import { sandboxClosed } from "../features/sandbox/sandboxSlice";
+import Button from "./ui/Button";
+
+export default function TopBar() {
+    const dispatch = useDispatch();
+    const tab = useSelector((s) => s.ui.tab);
+    const running = useSelector((s) => s.chat.running);
+
+    return (
+        <header className="flex h-12 shrink-0 items-center justify-between border-b border-line bg-surface px-4">
+            <Button variant="ghost" onClick={() => dispatch(sandboxClosed())}>
+                <ArrowLeft size={14} /> Projects
+            </Button>
+            <nav className="flex gap-1 rounded-lg bg-base p-1">
+                {["preview", "files"].map((id) => (
+                    <Button
+                        key={id}
+                        variant="ghost"
+                        className={clsx("!py-1 capitalize", tab === id && "bg-panel !text-accent")}
+                        onClick={() => dispatch(tabChanged(id))}
+                    >
+                        {id}
+                    </Button>
+                ))}
+            </nav>
+            <span className={clsx("text-xs", running ? "text-warning" : "text-success")}>
+                {running ? "Working..." : "Ready"}
+            </span>
+        </header>
+    );
+}
