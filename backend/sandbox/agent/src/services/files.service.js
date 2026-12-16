@@ -195,7 +195,7 @@ export async function installPackages(packages) {
         ], 180_000);
         return {
             message: `Installed ${packages.join(", ")}`,
-            output: stripAnsi(output).slice(-800),
+            output: stripAnsi(output.buffer).slice(-800),
         };
     } finally {
         installing = false;

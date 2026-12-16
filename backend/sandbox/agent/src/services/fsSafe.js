@@ -50,4 +50,4 @@ export async function resolveSafe(rel, { write = false, allowRoot = false } = {}
 /** Display form used in API responses: "/src/App.jsx". */
 export const toRel = (abs) => "/" + path.relative(ROOT, abs).split(path.sep).join("/");
 
-export const stripAnsi = (s) => s.replace(/\u001b\[[0-9;?]*[ -/]*[@-~]/g, "");
+export const stripAnsi = (s) => String(s ?? "").replace(/\u001b\[[0-9;?]*[ -/]*[@-~]/g, "");
