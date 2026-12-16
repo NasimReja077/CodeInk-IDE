@@ -33,10 +33,17 @@ export async function streamAgentRun(agent, { message, threadId, context, signal
 
     for await (const [mode, data] of stream) {
         if (mode === "messages") {
+            
             const [chunk, meta] = data;
             if (meta?.langgraph_node !== "model_request") continue;
+            
             const content = text(chunk?.content);
             if (content) emit("token", { text: content });
+
+            for (const tc of chunk?.tool_call_chunks ?? []) {
+                if (tc.name) emit("status", { message: `Preparing ${tc.name}...` });
+            }
+            
             continue;
         }
 
@@ -66,7 +73,7 @@ export async function streamAgentRun(agent, { message, threadId, context, signal
                         id: message.tool_call_id,
                         name: message.name,
                         ok: message.status !== "error" && !output.startsWith("ERROR"),
-                        summary: output.slice(0, 160),
+                        summary: output.slice(0, 1200),
                     });
                 }
                 if (Array.isArray(update.todos)) emit("todos", { todos: update.todos });
@@ -79,24 +86,46 @@ export function describeAgentError(err) {
     if (err?.name === "GraphRecursionError") {
         return {
             code: "step_limit",
-            message: "The agent used all its steps for this request. Press Continue to keep going.",
+            message: "The agent reached its step limit. Ask it to continue in a new message.",
             canContinue: true,
         };
     }
 
-    const status = Number(err?.status ?? err?.response?.status);
-    if (status === 429 || /rate.?limit|quota|resource.?exhausted/i.test(err?.message ?? "")) {
+    const errors = [];
+    const pending = [err];
+    const seen = new Set();
+    while (pending.length) {
+        const current = pending.pop();
+        if (!current || typeof current !== "object" || seen.has(current)) continue;
+        seen.add(current);
+        errors.push(current);
+        pending.push(current.cause);
+        if (Array.isArray(current.errors)) pending.push(...current.errors);
+    }
+
+    const statuses = errors
+        .map((error) => Number(error.status ?? error.response?.status))
+        .filter(Number.isFinite);
+    const detail = errors
+        .map((error) => `${error.message ?? ""} ${error.code ?? ""}`)
+        .join(" ");
+
+    if (statuses.includes(429) || /rate.?limit|quota|resource.?exhausted/i.test(detail)) {
         return {
             code: "rate_limited",
-            message: "The AI model is rate limited right now. Wait a minute, then press Continue.",
+            message:
+                "The configured AI model chain could not complete this request; a provider reported a rate limit or exhausted quota. Fallback models are tried automatically. Wait, or update MODEL_CHAIN to use another provider.",
             canContinue: true,
         };
     }
 
-    if ([500, 502, 503, 504].includes(status) || /timeout|unavailable|overload|fetch failed/i.test(err?.message ?? "")) {
+    if (
+        statuses.some((status) => [408, 500, 502, 503, 504].includes(status)) ||
+        /timeout|unavailable|overload|fetch failed/i.test(detail)
+    ) {
         return {
             code: "model_unavailable",
-            message: "The AI model is temporarily unavailable. Press Continue to try again.",
+            message: "The configured AI model chain is temporarily unavailable. Try again shortly.",
             canContinue: true,
         };
     }

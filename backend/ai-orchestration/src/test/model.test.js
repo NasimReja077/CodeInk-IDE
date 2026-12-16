@@ -5,6 +5,7 @@ import {
     isTransientError,
     parseModelSpec,
 } from "../models/model.js";
+import { describeAgentError } from "../services/stream.service.js";
 
 test("parses model specs without splitting model ids that contain colons", () => {
     assert.deepEqual(
@@ -30,4 +31,14 @@ test("recognizes transient provider errors by status, message, and code", () => 
     assert.equal(isTransientError({ message: "quota exhausted" }), true);
     assert.equal(isTransientError({ code: "ECONNRESET" }), true);
     assert.equal(isTransientError({ status: 401 }), false);
+});
+
+test("recognizes rate limits nested in model fallback errors", () => {
+    const error = new AggregateError(
+        [Object.assign(new Error("quota exhausted"), { status: 429 })],
+        "All model fallbacks failed"
+    );
+
+    assert.equal(describeAgentError(error).code, "rate_limited");
+    assert.match(describeAgentError(error).message, /Fallback models are tried automatically/);
 });
