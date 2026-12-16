@@ -1,12 +1,9 @@
-"use client"
+"use client";
 
-import { cn } from "cn"
-import * as ResizablePrimitive from "react-resizable-panels"
+import { cn } from "@/lib/utils";
+import * as ResizablePrimitive from "react-resizable-panels";
 
-function ResizablePanelGroup({
-  className,
-  ...props
-}) {
+function ResizablePanelGroup({ className, ...props }) {
   return (
     <ResizablePrimitive.Group
       data-slot="resizable-panel-group"
@@ -16,34 +13,28 @@ function ResizablePanelGroup({
       )}
       {...props}
     />
-  )
+  );
 }
 
-function ResizablePanel({
-  ...props
-}) {
-  return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
+function ResizablePanel({ ...props }) {
+  return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
 }
 
-function ResizableHandle({
-  withHandle,
-  className,
-  ...props
-}) {
+function ResizableHandle({ withHandle = false, className, ...props }) {
   return (
     <ResizablePrimitive.Separator
       data-slot="resizable-handle"
       className={cn(
-        "relative flex w-px items-center justify-center bg-border ring-offset-background after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
+        "group relative flex w-px shrink-0 items-center justify-center bg-[#332F2B] transition-colors duration-150 select-none hover:bg-[#FA520F] focus-visible:ring-1 focus-visible:ring-[#FA520F] focus-visible:outline-hidden after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-2 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2",
         className
       )}
       {...props}
     >
       {withHandle && (
-        <div className="z-10 flex h-6 w-1 shrink-0 rounded-lg bg-border" />
+        <div className="z-10 flex h-6 w-1.5 shrink-0 items-center justify-center rounded-full bg-[#47423C] transition-colors group-hover:bg-[#FA520F] group-aria-[orientation=horizontal]:h-1.5 group-aria-[orientation=horizontal]:w-6" />
       )}
     </ResizablePrimitive.Separator>
-  )
+  );
 }
 
-export { ResizableHandle, ResizablePanel, ResizablePanelGroup }
+export { ResizableHandle, ResizablePanel, ResizablePanelGroup };

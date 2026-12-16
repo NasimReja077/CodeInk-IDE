@@ -1,100 +1,241 @@
 @import "tailwindcss";
 @import "@xterm/xterm/css/xterm.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", "Geist Variable", system-ui, sans-serif;
+  --font-heading: "Instrument Serif", Georgia, serif;
+  --font-headline: "Instrument Serif", Georgia, serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Warm Carbon & Sunset Signal tokens */
+  --color-surface-inset: #0D0C0B;
+  --color-surface: #121110;
+  --color-surface-base: #171614;
+  --color-surface-elevated: #1E1C1A;
+  --color-surface-panel: #262320;
+  --color-surface-hover: #2F2B27;
+  --color-surface-cream: #FFF8E0;
+
+  --color-primary-signal: #FA520F;
+  --color-primary-hover: #FF682B;
+  --color-primary-deep: #CC3A05;
+  --color-amber: #FFB83E;
+  --color-sunshine: #FFD06A;
+
+  --color-ink: #F7F4EE;
+  --color-ink-secondary: #C4BEB5;
+  --color-ink-muted: #8E877E;
+  --color-ink-subtle: #5E5850;
+
+  --color-outline: #332F2B;
+  --color-outline-strong: #47423C;
+
+  --color-status-running: #34B87A;
+  --color-status-warning: #FFB83E;
+  --color-status-error: #F04438;
+  --color-status-info: #E8925A;
+
+  /* Shadcn semantic mappings */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root,
+.dark {
+  --radius: 0.5rem;
+  --background: #121110;
+  --foreground: #F7F4EE;
+  --card: #1E1C1A;
+  --card-foreground: #F7F4EE;
+  --popover: #1E1C1A;
+  --popover-foreground: #F7F4EE;
+  --primary: #FA520F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #262320;
+  --secondary-foreground: #F7F4EE;
+  --muted: #262320;
+  --muted-foreground: #9E978D;
+  --accent: #2F2B27;
+  --accent-foreground: #F7F4EE;
+  --destructive: #F04438;
+  --destructive-foreground: #FDA29B;
+  --border: #332F2B;
+  --input: #47423C;
+  --ring: rgba(250, 82, 15, 0.55);
+
+  --sidebar: #171614;
+  --sidebar-foreground: #F7F4EE;
+  --sidebar-primary: #FA520F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #262320;
+  --sidebar-accent-foreground: #F7F4EE;
+  --sidebar-border: #332F2B;
+  --sidebar-ring: rgba(250, 82, 15, 0.55);
+
+  --success: #34B87A;
+  --success-foreground: #6EE7B7;
+  --warning: #FFB83E;
+  --warning-foreground: #FFD06A;
+  --info: #E8925A;
+  --info-foreground: #FFD06A;
+  --invert: #FFF8E0;
+  --invert-foreground: #1F1D1A;
+
+  --chart-1: #FA520F;
+  --chart-2: #FFB83E;
+  --chart-3: #34B87A;
+  --chart-4: #FFD06A;
+  --chart-5: #E8925A;
+}
 
 @layer base {
-  :root {
-    --bg-base: #070b14;
-    --bg-surface: #0d1424;
-    --bg-panel: #111827;
-    --bg-hover: #1a2436;
-    --border: #1e2d45;
-    --border-bright: #2a3f60;
-    --accent: #22d3ee;
-    --accent-dim: #0891b2;
-    --accent-glow: rgba(34, 211, 238, 0.15);
-    --accent-glow-bright: rgba(34, 211, 238, 0.3);
-    --text-primary: #e2e8f0;
-    --text-secondary: #94a3b8;
-    --text-muted: #475569;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --error: #ef4444;
-    --radius: 8px;
-  }
-
   * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    @apply border-border outline-ring/50;
   }
 
-  html, body, #root {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
+  html {
+    @apply font-sans;
+    background-color: #121110;
+    color: #F7F4EE;
+    color-scheme: dark;
   }
 
   body {
-    background: var(--bg-base);
-    color: var(--text-primary);
-    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+    background-color: #121110;
+    color: #F7F4EE;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
+  #root {
+    min-height: 100dvh;
+  }
+
+  /* Warm dark scrollbars */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: transparent;
+    background: #0D0C0B;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--border-bright);
-    border-radius: 3px;
+    background: #3A3530;
+    border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-dim);
+    background: #FA520F;
   }
 }
 
-/* xterm overrides */
+/* Signature Warm Sunset Visual Motifs */
+.sunset-stripe {
+  background: linear-gradient(
+    90deg,
+    #CC3A05 0%,
+    #FA520F 30%,
+    #FFB83E 65%,
+    #FFD06A 85%,
+    #FFF8E0 100%
+  );
+}
+
+.hero-sunset-glow {
+  background: radial-gradient(
+    circle at 75% 15%,
+    rgba(250, 82, 15, 0.2) 0%,
+    rgba(255, 184, 62, 0.08) 38%,
+    rgba(18, 17, 16, 0) 70%
+  );
+}
+
+.auth-sunset-mesh {
+  background: radial-gradient(
+    circle at 20% 25%,
+    rgba(250, 82, 15, 0.22) 0%,
+    rgba(255, 184, 62, 0.08) 45%,
+    rgba(23, 22, 20, 0) 75%
+  );
+}
+
+/* xterm warm carbon overrides */
 .xterm-viewport {
-  background: transparent !important;
+  background: #0D0C0B !important;
 }
 .xterm {
-  padding: 8px;
+  padding: 10px 12px;
 }
 
-/* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
-  50% { box-shadow: 0 0 40px var(--accent-glow-bright); }
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes typing-dot {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-6px); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-fadeIn { animation: fadeIn 0.3s ease forwards; }
-.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
-.animate-spin { animation: spin 1s linear infinite; }
-.animate-slideInRight { animation: slideInRight 0.25s ease forwards; }
+.animate-fadeIn {
+  animation: fadeIn 0.24s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Resizable handle active/hover highlight */
+[data-slot="resizable-handle"]:hover,
+[data-slot="resizable-handle"][data-separator="hover"],
+[data-slot="resizable-handle"][data-separator="active"] {
+  background-color: #FA520F !important;
+}
