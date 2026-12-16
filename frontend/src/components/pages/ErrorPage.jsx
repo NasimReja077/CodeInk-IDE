@@ -1,19 +1,30 @@
-import { useRouteError, Link } from "react-router-dom";
+import { Link, useRouteError } from "react-router-dom";
+import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ErrorPage() {
   const error = useRouteError();
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background text-center px-4">
-      <h1 className="text-3xl font-bold text-foreground mb-2">
-        Something went wrong
-      </h1>
-      <p className="text-sm text-muted-foreground mb-2">
-        {error?.statusText || error?.message || "An unexpected error occurred"}
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-[#121110] px-4 text-center text-[#F7F4EE]">
+      <div className="mb-4 flex size-14 items-center justify-center rounded-xl border border-[#F04438]/40 bg-[#2D1514] text-[#FDA29B]">
+        <AlertTriangle className="size-7" />
+      </div>
+      <h1 className="mb-2 text-2xl font-semibold">Something went wrong</h1>
+      <p className="mb-6 max-w-md text-sm text-[#C4BEB5]">
+        {error?.statusText || error?.message || "An unexpected error occurred."}
       </p>
-      <Button asChild className="mt-4">
-        <Link to="/">Go home</Link>
-      </Button>
+      <div className="flex gap-3">
+        <Button asChild className="bg-[#C93B04] text-white hover:bg-[#FA520F]">
+          <Link to="/">Go home</Link>
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          className="border-[#47423C] bg-[#262320] text-[#F7F4EE]"
+        >
+          <Link to="/projects">Dashboard</Link>
+        </Button>
+      </div>
     </div>
   );
 }
