@@ -6,6 +6,7 @@ import {
   FolderGit2,
   LogOut,
   Search,
+  Settings,
   Sparkles,
   Terminal,
   User,
@@ -118,6 +119,21 @@ export default function Navbar({
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-[#332F2B]" />
                 <DropdownMenuItem
+                  onClick={() => navigate("/profile")}
+                  className="cursor-pointer focus:bg-[#2F2B27] focus:text-[#F7F4EE]"
+                >
+                  <User className="mr-2 size-4 text-[#FFB83E]" />
+                  Profile
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => navigate("/settings")}
+                  className="cursor-pointer focus:bg-[#2F2B27] focus:text-[#F7F4EE]"
+                >
+                  <Settings className="mr-2 size-4 text-[#8E877E]" />
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-[#332F2B]" />
+                <DropdownMenuItem
                   onClick={() => navigate("/projects")}
                   className="cursor-pointer focus:bg-[#2F2B27] focus:text-[#F7F4EE]"
                 >
@@ -209,11 +225,20 @@ export default function Navbar({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => navigate("/projects")}
+                onClick={() => navigate("/profile")}
                 className="h-9 rounded-md border-[#47423C] bg-[#262320] text-[#F7F4EE] hover:bg-[#2F2B27]"
               >
                 <User className="size-3.5 text-[#FFB83E]" />
-                <span>{user?.username || "Dashboard"}</span>
+                <span>Profile</span>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => navigate("/settings")}
+                className="h-9 rounded-md border-[#47423C] bg-[#262320] text-[#F7F4EE] hover:bg-[#2F2B27]"
+              >
+                <Settings className="size-3.5 text-[#8E877E]" />
+                <span>Settings</span>
               </Button>
               <Button
                 size="sm"
