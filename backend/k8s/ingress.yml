@@ -6,6 +6,7 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-read-timeout: "6000"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "6000"
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "6000"
+    nginx.ingress.kubernetes.io/proxy-body-size: "6m"
     nginx.ingress.kubernetes.io/affinity: "cookie"
     nginx.ingress.kubernetes.io/session-cookie-name: "route"
     nginx.ingress.kubernetes.io/session-cookie-path: "/"
@@ -55,6 +56,13 @@ spec:
                 name: auth-service
                 port:
                   number: 80
+          - path: /api/user
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 80
           - path: /
             pathType: Prefix
             backend:
@@ -62,6 +70,7 @@ spec:
                 name: sandbox-service
                 port:
                   number: 80
+                  
     - host: "*.preview.localhost"
       http:
         paths:
@@ -72,6 +81,7 @@ spec:
                 name: router-service
                 port:
                   number: 80
+
     - host: "*.agent.localhost"
       http:
         paths:
