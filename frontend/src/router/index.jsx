@@ -36,6 +36,22 @@ export const router = createBrowserRouter([
         element: <Navigate to="/projects" replace />,
       },
       {
+        path: "profile",
+        element: (
+          <ProtectedRoute>
+            {lazyPage(() => import("../features/user/pages/ProfilePage"))}
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "settings",
+        element: (
+          <ProtectedRoute>
+            {lazyPage(() => import("../features/user/pages/SettingsPage"))}
+          </ProtectedRoute>
+        ),
+      },
+      {
         path: "workspace/:id",
         element: (
           <ProtectedRoute>
