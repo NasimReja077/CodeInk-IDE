@@ -21,3 +21,4 @@ data:
   AGENT_URL_TEMPLATE: "http://sandbox-service-{id}:3000"
   MONGO_DB_NAME: "sandbox_db"
   MONGO_COLLECTION: "sync_files"
+  IMAGEKIT_FOLDER: "codeink/avatars"
