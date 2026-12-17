@@ -25,12 +25,12 @@ import {
 } from "../store/chatSlice";
 import { useAgentRun } from "../hooks/useAgentRun";
 import { useSaveFile } from "../../files/hooks/useFiles";
+import { AgentSteps } from "../components/AgentSteps.jsx";
 import {
   Trace,
   TraceCollapsible,
   TraceCollapsibleContent,
   TraceCollapsibleTrigger,
-  TraceDescription,
   TraceIcon,
   TraceLine,
   TraceTitle,
@@ -89,7 +89,7 @@ function CodeSnippet({ className, children }) {
             <button
               type="button"
               onClick={handleApply}
-              className="inline-flex items-center gap-1 text-[#FFB83E] hover:text-[#FFD06A]"
+              className="inline-flex cursor-pointer items-center gap-1 text-[#FFB83E] hover:text-[#FFD06A]"
             >
               <Check className="size-3" />
               <span>Apply</span>
@@ -98,7 +98,7 @@ function CodeSnippet({ className, children }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 hover:text-[#F7F4EE]"
+            className="inline-flex cursor-pointer items-center gap-1 hover:text-[#F7F4EE]"
           >
             {copied ? (
               <Check className="size-3 text-[#34B87A]" />
@@ -118,87 +118,67 @@ function CodeSnippet({ className, children }) {
 
 function StepTrace({ steps }) {
   if (!steps?.length) return null;
-  const doneCount = steps.filter((s) => s.state !== "running").length;
+  const runningCount = steps.filter((step) => step.state === "running").length;
+  const failedCount = steps.filter((step) => step.state === "failed").length;
+  const doneCount = steps.length - runningCount;
+  const traceSteps = steps.map((step) => {
+    const isTerminal = ["install_packages", "check_project"].includes(step.name);
+    const status =
+      step.state === "running"
+        ? "running"
+        : step.state === "failed"
+          ? "error"
+          : undefined;
+
+    return {
+      ...step,
+      type: isTerminal
+        ? "terminal"
+        : step.state === "failed"
+          ? "error"
+          : "tool",
+      title: step.state === "failed" ? `${step.name} failed` : undefined,
+      status,
+      command: isTerminal
+        ? step.name === "install_packages"
+          ? `npm install ${(step.input?.packages || []).join(" ")}`
+          : step.name
+        : undefined,
+      output: step.state === "failed" ? "" : step.summary,
+      error: step.state === "failed" ? step.summary : undefined,
+    };
+  });
 
   return (
     <div className="rounded-md border border-[#47423C] bg-[#1E1C1A] px-3 py-2">
       <Trace>
-        <TraceCollapsible defaultOpen={steps.some((s) => s.state === "running")}>
+        <TraceCollapsible defaultOpen={runningCount > 0}>
           <TraceCollapsibleTrigger className="w-full justify-between text-xs font-medium text-[#F7F4EE]">
             <TraceLine>
               <TraceIcon>
-                {doneCount < steps.length ? (
+                {runningCount > 0 ? (
                   <Loader2 className="size-3.5 animate-spin text-[#FFB83E]" />
+                ) : failedCount > 0 ? (
+                  <XCircle className="size-3.5 text-[#F04438]" />
                 ) : (
                   <CheckCircle2 className="size-3.5 text-[#34B87A]" />
                 )}
               </TraceIcon>
               <TraceTitle className="text-xs text-[#F7F4EE]">
-                {doneCount < steps.length
+                {runningCount > 0
                   ? `Running tool steps (${doneCount}/${steps.length})`
-                  : `${steps.length} tool ${steps.length === 1 ? "step" : "steps"} completed`}
+                  : failedCount > 0
+                    ? `${failedCount} of ${steps.length} tool ${steps.length === 1 ? "step" : "steps"} failed`
+                    : `${steps.length} tool ${steps.length === 1 ? "step" : "steps"} completed`}
               </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
 
           <TraceCollapsibleContent className="border-[#332F2B]">
-            <div className="flex flex-col gap-1.5 font-mono text-[11px]">
-              {steps.map((step) => {
-                const target =
-                  step.input?.file ||
-                  step.input?.files ||
-                  step.input?.query ||
-                  (Array.isArray(step.input?.packages)
-                    ? step.input.packages.join(", ")
-                    : "");
-                return (
-                  <div
-                    key={step.id}
-                    className="flex flex-col gap-0.5 rounded border border-[#332F2B] bg-[#0D0C0B] px-2 py-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5 text-[#F7F4EE]">
-                        {step.state === "running" && (
-                          <Loader2 className="size-3 animate-spin text-[#FFB83E]" />
-                        )}
-                        {step.state === "ok" && (
-                          <CheckCircle2 className="size-3 text-[#34B87A]" />
-                        )}
-                        {step.state === "failed" && (
-                          <XCircle className="size-3 text-[#F04438]" />
-                        )}
-                        <span>{step.name}</span>
-                      </span>
-                      {target && (
-                        <TraceDescription className="max-w-[140px] truncate text-[10px] text-[#FFB83E]">
-                          {String(target)}
-                        </TraceDescription>
-                      )}
-                    </div>
-                    {step.summary &&
-                      (step.state === "failed" ? (
-                        <Alert
-                          variant="destructive"
-                          className="mt-1 border-[#F04438]/35 bg-[#2D1514] px-2 py-1.5 text-[#FDA29B]"
-                        >
-                          <AlertTitle className="text-[10px]">
-                            {step.name} failed
-                          </AlertTitle>
-                          <AlertDescription className="mt-1">
-                            <pre className="max-h-32 overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-relaxed">
-                              {step.summary}
-                            </pre>
-                          </AlertDescription>
-                        </Alert>
-                      ) : (
-                        <span className="whitespace-pre-wrap break-words text-[10px] text-[#8E877E]">
-                          {step.summary}
-                        </span>
-                      ))}
-                  </div>
-                );
-              })}
-            </div>
+            <AgentSteps
+              steps={traceSteps}
+              className="gap-1.5 font-mono text-[11px]"
+            />
           </TraceCollapsibleContent>
         </TraceCollapsible>
       </Trace>
@@ -255,7 +235,7 @@ export default function AiChat({ onCollapse }) {
             type="button"
             title="New chat"
             onClick={() => dispatch(clearChat())}
-            className="flex size-6 items-center justify-center rounded text-[#8E877E] hover:bg-[#262320] hover:text-[#F7F4EE]"
+            className="flex size-6 cursor-pointer items-center justify-center rounded text-[#8E877E] hover:bg-[#262320] hover:text-[#F7F4EE]"
           >
             <MessageSquarePlus className="size-3.5" />
           </button>
@@ -264,7 +244,7 @@ export default function AiChat({ onCollapse }) {
               type="button"
               title="Collapse AI Assistant"
               onClick={onCollapse}
-              className="flex size-6 items-center justify-center rounded text-[#8E877E] hover:bg-[#262320] hover:text-[#F7F4EE]"
+              className="flex size-6 cursor-pointer items-center justify-center rounded text-[#8E877E] hover:bg-[#262320] hover:text-[#F7F4EE]"
             >
               <PanelRightClose className="size-3.5" />
             </button>
@@ -415,7 +395,7 @@ export default function AiChat({ onCollapse }) {
                                   ""
                           )
                         }
-                        className="h-7 border-[#47423C] bg-[#262320] text-xs text-[#F7F4EE]"
+                        className="h-7 cursor-pointer border-[#47423C] bg-[#262320] text-xs text-[#F7F4EE]"
                       >
                         {msg.errorCode === "step_limit" ? "Continue" : "Retry request"}
                       </Button>
@@ -443,7 +423,7 @@ export default function AiChat({ onCollapse }) {
               type="button"
               disabled={!sandboxId || running}
               onClick={() => send(prompt)}
-              className="shrink-0 rounded-full border border-[#332F2B] bg-[#1E1C1A] px-2.5 py-0.5 text-[11px] text-[#C4BEB5] transition-colors hover:border-[#47423C] hover:bg-[#262320] hover:text-[#F7F4EE] disabled:opacity-45"
+              className="shrink-0 cursor-pointer rounded-full border border-[#332F2B] bg-[#1E1C1A] px-2.5 py-0.5 text-[11px] text-[#C4BEB5] transition-colors hover:border-[#47423C] hover:bg-[#262320] hover:text-[#F7F4EE] disabled:opacity-45"
             >
               {prompt}
             </button>
@@ -462,7 +442,8 @@ export default function AiChat({ onCollapse }) {
                 <button
                   type="button"
                   onClick={() => dispatch(removeContextFile(file))}
-                  className="text-[#8E877E] hover:text-[#F7F4EE]"
+                  aria-label={`Remove ${file} context`}
+                  className="cursor-pointer text-[#8E877E] hover:text-[#F7F4EE]"
                 >
                   <X className="size-2.5" />
                 </button>
@@ -473,7 +454,7 @@ export default function AiChat({ onCollapse }) {
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] text-[#8E877E] hover:bg-[#262320] hover:text-[#F7F4EE]"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] text-[#8E877E] hover:bg-[#262320] hover:text-[#F7F4EE]"
                 >
                   <Plus className="size-2.5" />
                   <span>Context</span>
@@ -536,7 +517,7 @@ export default function AiChat({ onCollapse }) {
                 type="button"
                 size="xs"
                 onClick={stop}
-                className="h-7 rounded-md bg-[#2D1514] px-2.5 text-xs text-[#FDA29B] hover:bg-[#3e1d1c]"
+                className="h-7 cursor-pointer rounded-md bg-[#2D1514] px-2.5 text-xs text-[#FDA29B] hover:bg-[#3e1d1c]"
               >
                 <Square className="size-3" />
                 <span>Stop</span>
@@ -547,7 +528,7 @@ export default function AiChat({ onCollapse }) {
                 size="xs"
                 disabled={!input.trim() || !sandboxId}
                 onClick={submit}
-                className="h-7 rounded-md bg-[#C93B04] px-2.5 text-xs text-white hover:bg-[#FA520F]"
+                className="h-7 cursor-pointer rounded-md bg-[#C93B04] px-2.5 text-xs text-white hover:bg-[#FA520F]"
               >
                 <span>Send</span>
                 <ArrowUp className="size-3" />
