@@ -24,6 +24,13 @@ build:
       infer:
         - "src/**"
 
+  - image: user
+    context: backend/user-profile
+    docker:
+      dockerfile: dockerfile
+    sync:
+      infer:
+        - "src/**"
 
   - image: notification
     context: backend/notification
@@ -32,7 +39,6 @@ build:
     sync:
       infer:
         - "src/**"   
-
 
   - image: agent
     context: backend/sandbox/agent
@@ -81,6 +87,8 @@ manifests:
     - backend/k8s/sandbox-service.yml
     - backend/k8s/auth-deployment.yml
     - backend/k8s/auth-service.yml
+    - backend/k8s/user-deployment.yml
+    - backend/k8s/user-service.yml
     - backend/k8s/ingress.yml
     - backend/k8s/notification-deployment.yml
     - backend/k8s/notification-service.yml
