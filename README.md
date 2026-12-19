@@ -1,3 +1,11 @@
+<table align="center" bgcolor="#171614">
+  <tr>
+    <td align="center">
+      <img src="frontend/public/codeink-navbar2.png" alt="CodeInk IDE logo" width="420"/>
+    </td>
+  </tr>
+</table>
+
 # CodeInk IDE
 
 > AI-native cloud IDE that lets you code, chat with an agent, run sandboxed terminals, and manage your profile — all in one browser tab.
