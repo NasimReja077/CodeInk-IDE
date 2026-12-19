@@ -8,7 +8,6 @@ import {
   Search,
   Settings,
   Sparkles,
-  Terminal,
   User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,12 +50,11 @@ export default function Navbar({
               to="/"
               className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FA520F]"
             >
-              <div className="flex size-8 items-center justify-center rounded-md border border-[#47423C] bg-[#262320] transition-colors group-hover:border-[#FA520F]/60">
-                <Terminal className="size-4 text-[#FA520F]" />
-              </div>
-              <span className="font-semibold tracking-tight text-[#F7F4EE]">
-                CodeInk
-              </span>
+              <img
+                src="/codeink-navbar2.png"
+                alt="CodeInk"
+                className="h-8 w-auto object-contain"
+              />
             </Link>
             <span className="text-[#5E5850]">/</span>
             <span className="truncate text-sm font-medium text-[#C4BEB5]">
@@ -82,12 +80,14 @@ export default function Navbar({
           )}
 
           <div className="flex items-center gap-3">
+
             <Link
               to="/"
               className="hidden text-xs font-medium text-[#C4BEB5] transition-colors hover:text-[#F7F4EE] sm:inline"
             >
               Home
             </Link>
+            
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
@@ -172,13 +172,12 @@ export default function Navbar({
           to="/"
           className="group flex items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FA520F]"
         >
-          <div className="flex size-8 items-center justify-center rounded-md border border-[#FA520F]/50 bg-[#2E1912] transition-colors group-hover:border-[#FA520F]">
-            <Terminal className="size-4 text-[#FA520F]" />
-          </div>
+          <img
+            src="/codeink-navbar2.png"
+            alt="CodeInk"
+            className="h-9 w-auto object-contain"
+          />
           <div className="flex items-center gap-2">
-            <span className="text-base font-semibold tracking-tight text-[#F7F4EE]">
-              CodeInk
-            </span>
             <span className="hidden rounded border border-[#332F2B] bg-[#262320] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#FFB83E] sm:inline-flex">
               CLOUD IDE
             </span>
