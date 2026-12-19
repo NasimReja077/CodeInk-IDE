@@ -1,29 +1,36 @@
 <table align="center" bgcolor="#171614">
   <tr>
     <td align="center">
-      <img src="frontend/public/codeink-navbar2.png" alt="CodeInk IDE logo" width="420"/>
+      <img src="./frontend/public/codeink-navbar2.png" alt="CodeInk logo" width="420"/>
     </td>
   </tr>
 </table>
 
-# CodeInk IDE
-
-> AI-native cloud IDE that lets you code, chat with an agent, run sandboxed terminals, and manage your profile — all in one browser tab.
-
-[Live Demo](#) · [API Docs](#) · [Video Walkthrough](#)
+<h1 align="center">CodeInk — AI-Powered Autonomous Coding Agent</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
-  <img src="https://img.shields.io/badge/Redis-7-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis"/>
-  <img src="https://img.shields.io/badge/RabbitMQ-3-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white" alt="RabbitMQ"/>
-  <img src="https://img.shields.io/badge/Docker-Kubernetes-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/LangGraph-AI-FF6B6B?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph"/>
-  <img src="https://img.shields.io/badge/Gemini-2.5-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini"/>
-  <img src="https://img.shields.io/badge/ImageKit-CDN-00A8E8?style=for-the-badge&logo=imagekit&logoColor=white" alt="ImageKit"/>
-  <img src="https://img.shields.io/badge/Skaffold-Dev-FF6F00?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Skaffold"/>
+  <strong>Build. Code. Innovate.</strong><br/>
+  An AI-powered cloud development environment with an interactive workspace,
+  sandboxed projects, and an agent that can work with your code.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"/>
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Redux Toolkit"/>
+  <img src="https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white" alt="TanStack Query"/>
+  <img src="https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white" alt="Axios"/>
+  <img src="https://img.shields.io/badge/JavaScript-ES2024-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-In_Development-orange?style=for-the-badge" alt="Project Status"/>
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"/>
 </p>
 
 ---
@@ -42,6 +49,15 @@ Traditional cloud IDEs either lack a powerful AI agent or force you to manage in
 
 **Target users**: Developers who want a browser-based IDE with an agent that can actually execute code safely, plus teams that need multi-service architecture (auth, user, AI, sandbox) from day one.
 
+---
+## Features
+
+- **Workspace:** Browse and edit project files, use an integrated terminal, and view project previews.
+- **AI coding agent:** Ask for coding help and stream responses while the agent works with files and sandbox tools.
+- **Sandboxed projects:** Create and manage isolated development environments with configurable lifecycle limits.
+- **Authentication:** Email and password flows, OTP verification, password recovery, and Google sign-in.
+- **Profiles:** Update account details and manage profile avatars.
+- **Service-based backend:** Independently organized services for auth, user profiles, AI orchestration, notifications, and sandbox operations.
 ---
 
 ## 2. System Architecture
