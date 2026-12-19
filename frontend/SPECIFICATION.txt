@@ -1,0 +1,78 @@
+# MASTER UI & DESIGN SYSTEM SPECIFICATION (STITCH / ANTIGRAVITY)
+
+You are designing and building the frontend for an AI-powered Cloud Coding IDE & Kubernetes Sandbox Platform.
+Follow this Design System strictly across every page, component, and state.
+
+## 1. DESIGN SYSTEM TOKENS (WARM CARBON & SUNSET SIGNAL)
+- STRICT RULE: NEVER use Black Pearl, Corbeau, Slate, or any cool blue/indigo-tinted black. All dark surfaces MUST be warm volcanic carbon / smoked graphite (R >= G >= B).
+
+### Color Palette
+- Canvas / Code Editor Background: `#121110`
+- Shell / IDE Sidebar / Topbar: `#171614`
+- Elevated Cards / Auth Panel / Preview Frame: `#1E1C1A`
+- Interactive Panels / Secondary Buttons / AI Trace Cards: `#262320`
+- Hover Surfaces: `#2F2B27`
+- Inset Wells (Terminal, Dev Logs, Inputs, Gutter, Footer): `#0D0C0B`
+- Primary Brand Accent (Signal Vermilion): `#FA520F` (Hover: `#FF682B`, Deep/Pressed: `#CC3A05`, Subtle bg: `rgba(250,82,15,0.14)`)
+- Secondary Accent (Sunset Amber): `#FFB83E` (Subtle bg: `rgba(255,184,62,0.14)`)
+- Gold / Cream Highlights: `#FFD06A` and `#FFF8E0` (for inverse hero callouts and the closing Sunset Stripe)
+- Text Primary (Warm Bone): `#F7F4EE`
+- Text Secondary: `#C4BEB5`
+- Text Muted: `#8E877E`
+- Text Subtle / Line Numbers: `#5E5850`
+- Hairline Borders: `rgba(247, 244, 238, 0.08)` (Strong: `rgba(247, 244, 238, 0.16)`)
+- Status Colors: Running `#34B87A` | Warning/Booting `#FFB83E` | Error `#F04438` | Info `#E8925A`
+
+### Typography & Geometry
+- Display (Landing Hero & Auth Editorial Left Panel): `'PP Editorial Old', 'Instrument Serif', Georgia, serif` (tight line-height `1.05`, negative tracking `-1.5px`)
+- UI / Body / Buttons: `'Inter', system-ui, sans-serif` (`13px–14px` IDE density, `15px–16px` marketing)
+- Code / Terminal / Logs: `'JetBrains Mono', monospace` (`13px`, tabular-nums)
+- Radius: Buttons & Inputs `8px`, Cards & IDE Panels `12px`, Auth Container `16px`, Status Badges & Avatars `9999px` (NO pill-shaped buttons).
+
+### Signature Visual Motif
+- **Sunset Stripe Band**: A horizontal gradient accent (`#CC3A05 -> #FA520F -> #FFB83E -> #FFD06A -> #FFF8E0`) placed at the bottom of the Landing page CTA, Auth editorial panel, and Footer top edge.
+
+---
+
+## 2. SURFACES TO GENERATE & ALIGN
+
+### A. Landing Page (`/`)
+- Sticky blurred topbar (`#171614/90`) with `Sign in` + `Start Building` (`#FA520F`).
+- Atmospheric Hero on `#121110` with warm radial sunset glow, serif display headline, dual CTAs, and an embedded interactive 4-pane IDE mockup card.
+- 2-column Code-Story walkthrough (`#171614` band) showing Sandbox Pod boot + AI Agent tool call + Live Preview.
+- 3-column Architecture Bento Grid (`#1E1C1A` cards with `#262320` icon tiles).
+- Closing Editorial CTA card + full-width **Sunset Stripe Band** + `#0D0C0B` Footer.
+
+### B. Auth Suite (`/login`, `/signup`, `/verify-otp`, `/forgot-password`, `/reset-password/:token`, `/oauth/callback`)
+- Split-screen `AuthLayout`: Left 45% `#171614` editorial brand showcase with warm sunset mesh + live sandbox status card + bottom Sunset Stripe; Right 55% `#121110` centered `#1E1C1A` form card (`max-w-[440px]`).
+- Must wire cleanly to:
+  - `POST /signup`, `POST /login` (with inline validation + password toggle)
+  - `POST /verify-otp`, `POST /resend-otp` (6-slot segmented `input-otp` on `#0D0C0B` + 60s resend countdown)
+  - `POST /forgot-password`, `POST /reset-password/:token` (with strength indicator)
+  - `GET /google`, `GET /google/callback`, `POST /google/token` (`GoogleAuthButton` styled in `#262320`)
+  - `POST /refresh-token`, `GET /me`, `POST /logout`
+
+### C. Dashboard / Project Picker (`/projects`)
+- Clean workspace header with `⌘K` search, filter pills (`All`, `Running`, `Stopped`), active pod quota badge, and `+ New Project` primary CTA (`POST /project`).
+- 3-column project card grid (`GET /project`) on `#1E1C1A`:
+  - Live pod status pill (`GET /project/:id/sandbox` -> Running `#34B87A` pulse, Booting `#FFB83E`, Stopped `#8E877E`).
+  - Quick buttons: `Open IDE`, `Start`/`Stop` (`POST /start`, `POST /stop`), and overflow menu for `PATCH /project/:id` (rename/update), `GET /download`, and `DELETE /project/:id` (`alert-dialog` confirmation).
+
+### D. 4-Zone Coding IDE Workspace (`/workspace/:id`)
+- Full-viewport `100dvh` (`overflow-hidden`) resizable layout (`resizable.jsx` with `1px` hairlines turning `#FA520F` on drag):
+  1. **IDE Topbar (48px, `#171614`)**: Back to projects, Project Title (`GET /project/:id`), Pod Start/Stop + Status Pill (`POST /start`, `POST /stop`, `GET /project/:id/sandbox`), `Install Pkg` popover (`POST /install`), `Run Check` (`POST /check`), `Download` (`GET /download`), Pane toggles, User menu.
+  2. **Left Pane (File Explorer, `#171614`)**: `Files` (`GET /list-files`) & `Search` (`GET /search`) tabs, `tree.jsx` with `fileIconsMap`, New File (`POST /create-files`), New Folder (`POST /folders`), Rename (`POST /rename`), Delete (`DELETE /files`).
+  3. **Center Pane (Code Editor + Bottom Drawer)**:
+     - Editor (`#121110` canvas, `#0D0C0B` gutter, warm syntax colors) reading `GET /read-files` and saving via `PATCH /update-files` / `POST /edit-file`.
+     - Bottom Resizable Drawer (`#0D0C0B`): `Terminal` (`useTerminal`), `Dev Logs` (`GET /dev-logs`), `Checks` (`POST /check`), `Packages` (`POST /install`).
+  4. **Right Pane (AI Co-Builder & Live Preview)**:
+     - Switcher: `Split` | `AI Chat` | `Preview`.
+     - `AiChat` (`POST /invoke`): Streaming markdown bubbles + interactive `trace.jsx` collapsible tool-call timeline (`readFiles`, `editFile`, `installPackages`, `checkProject`) + `@file` context composer dock.
+     - `PreviewFrame`: Browser chrome (`#1E1C1A`) with reload, responsive viewport toggles (Desktop/Tablet/Mobile), and sandbox proxy URL.
+  5. **Bottom Status Bar (26px, `#0D0C0B`)**: Pod connection heartbeat, active file path, line/col, sync-agent badge.
+
+---
+
+### How to Use This in Stitch & Antigravity
+1. Save the **`DESIGN.md`** file directly at your repo root (or paste this entire `ai_studio_code.txt` into **Google Stitch** / **Antigravity** as your UI design + architecture prompt).
+2. When you are ready to generate or refactor the React frontend (`globals.css`, `components/ui/*`, `features/auth/*`, `features/sandbox/*`, `features/files/*`, `features/chat/*`, and Landing/Workspace layouts) aligned to these tokens and backend routes, say the word and specify which module to start with!

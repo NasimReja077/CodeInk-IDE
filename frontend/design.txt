@@ -1,0 +1,455 @@
+---
+version: 1.0
+name: ForgeSunset-Warm-Carbon-UI
+description: >
+  A dark-first developer platform and AI Coding IDE design system combining
+  Mistral AI's editorial warmth (PP Editorial Old + sunset gradient signals)
+  with Replicate's developer-magazine clarity. Built strictly on warm volcanic
+  carbon and smoked graphite surfaces (zero Black Pearl / Corbeau blue-blacks),
+  anchored by Signal Vermilion (#FA520F), Sunset Amber (#FFB83E), and Warm
+  Bone (#F7F4EE) typography across Landing, Auth, Dashboard, and IDE surfaces.
+
+colors:
+  # Core Warm Dark Surfaces (R >= G >= B — strictly no blue/indigo cast)
+  canvas: "#121110"
+  surface-base: "#171614"
+  surface-elevated: "#1E1C1A"
+  surface-panel: "#262320"
+  surface-hover: "#2F2B27"
+  surface-inset: "#0D0C0B"
+  surface-code: "#161412"
+  surface-cream: "#FFF8E0"
+  surface-bone: "#F7F4EE"
+
+  # Brand & Sunset Spectrum
+  primary: "#FA520F"
+  primary-hover: "#FF682B"
+  primary-deep: "#CC3A05"
+  primary-subtle: "rgba(250, 82, 15, 0.14)"
+  on-primary: "#FFFFFF"
+  amber: "#FFB83E"
+  amber-subtle: "rgba(255, 184, 62, 0.14)"
+  sunshine: "#FFD06A"
+  coral-glow: "#F27D52"
+  yellow-flare: "#FFD900"
+
+  # Text Hierarchy
+  ink: "#F7F4EE"
+  ink-secondary: "#C4BEB5"
+  ink-muted: "#8E877E"
+  ink-subtle: "#5E5850"
+  ink-on-light: "#1F1D1A"
+
+  # Borders & Dividers
+  hairline: "rgba(247, 244, 238, 0.08)"
+  hairline-strong: "rgba(247, 244, 238, 0.16)"
+  hairline-warm: "rgba(250, 82, 15, 0.35)"
+  hairline-amber: "rgba(255, 184, 62, 0.28)"
+  ring-focus: "rgba(250, 82, 15, 0.45)"
+
+  # Semantic Status
+  status-running: "#34B87A"
+  status-running-bg: "rgba(52, 184, 122, 0.14)"
+  status-warning: "#FFB83E"
+  status-warning-bg: "rgba(255, 184, 62, 0.14)"
+  status-error: "#F04438"
+  status-error-bg: "rgba(240, 68, 56, 0.14)"
+  status-info: "#E8925A"
+  status-info-bg: "rgba(232, 146, 90, 0.14)"
+
+  # Warm Syntax Highlighting
+  syntax-keyword: "#FF7A45"
+  syntax-string: "#FFD06A"
+  syntax-type: "#FFB83E"
+  syntax-function: "#F7F4EE"
+  syntax-number: "#F29B7E"
+  syntax-comment: "#736C64"
+  syntax-operator: "#C4BEB5"
+
+typography:
+  hero-display:
+    fontFamily: "'PP Editorial Old', 'Instrument Serif', Georgia, serif"
+    fontSize: 76px
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: -1.5px
+  display-lg:
+    fontFamily: "'PP Editorial Old', 'Instrument Serif', Georgia, serif"
+    fontSize: 52px
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: -1px
+  heading-1:
+    fontFamily: "'PP Editorial Old', 'Instrument Serif', Georgia, serif"
+    fontSize: 40px
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: -0.5px
+  heading-2:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 1.22
+    letterSpacing: -0.5px
+  heading-3:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.30
+    letterSpacing: -0.3px
+  heading-4:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.35
+  subtitle:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-md:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.45
+  caption:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 1.40
+  micro-uppercase:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 1.30
+    letterSpacing: 0.8px
+  button-md:
+    fontFamily: "'Inter', system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.20
+  code-md:
+    fontFamily: "'JetBrains Mono', 'SF Mono', Menlo, monospace"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.60
+  code-sm:
+    fontFamily: "'JetBrains Mono', 'SF Mono', Menlo, monospace"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.45
+
+rounded:
+  none: 0px
+  xs: 4px
+  sm: 6px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  full: 9999px
+
+spacing:
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+  section: 64px
+  section-lg: 96px
+
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-primary-pressed:
+    backgroundColor: "{colors.primary-deep}"
+    textColor: "{colors.on-primary}"
+  button-secondary:
+    backgroundColor: "{colors.surface-panel}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.hairline-strong}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "8px 12px"
+  button-danger:
+    backgroundColor: "{colors.status-error-bg}"
+    textColor: "{colors.status-error}"
+    border: "1px solid rgba(240, 68, 56, 0.35)"
+    rounded: "{rounded.md}"
+    padding: "8px 14px"
+  button-cream-inverse:
+    backgroundColor: "{colors.surface-cream}"
+    textColor: "{colors.ink-on-light}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+  card-surface:
+    backgroundColor: "{colors.surface-elevated}"
+    border: "1px solid {colors.hairline}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+  card-interactive:
+    backgroundColor: "{colors.surface-elevated}"
+    border: "1px solid {colors.hairline}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  auth-card:
+    backgroundColor: "{colors.surface-elevated}"
+    border: "1px solid {colors.hairline-strong}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.xxl}"
+    shadow: "0 24px 48px -12px rgba(0, 0, 0, 0.6)"
+  text-input:
+    backgroundColor: "{colors.surface-inset}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.hairline-strong}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 14px"
+    height: 42px
+  text-input-focused:
+    border: "1px solid {colors.primary}"
+    shadow: "0 0 0 3px {colors.ring-focus}"
+  otp-slot:
+    backgroundColor: "{colors.surface-inset}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.hairline-strong}"
+    typography: "{typography.heading-3}"
+    rounded: "{rounded.md}"
+    width: 46px
+    height: 52px
+  ide-topbar:
+    backgroundColor: "{colors.surface-base}"
+    borderBottom: "1px solid {colors.hairline}"
+    height: 48px
+    padding: "0 14px"
+  ide-statusbar:
+    backgroundColor: "{colors.surface-inset}"
+    borderTop: "1px solid {colors.hairline}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.caption}"
+    height: 26px
+  ide-pane:
+    backgroundColor: "{colors.surface-base}"
+    border: "1px solid {colors.hairline}"
+  ide-editor-canvas:
+    backgroundColor: "{colors.canvas}"
+    gutterBackground: "{colors.surface-inset}"
+    textColor: "{colors.ink}"
+    typography: "{typography.code-md}"
+  ide-terminal:
+    backgroundColor: "{colors.surface-inset}"
+    textColor: "{colors.ink}"
+    typography: "{typography.code-md}"
+    padding: "{spacing.md}"
+  ai-trace-step:
+    backgroundColor: "{colors.surface-panel}"
+    border: "1px solid {colors.hairline}"
+    rounded: "{rounded.md}"
+    padding: "8px 12px"
+  ai-bubble-user:
+    backgroundColor: "{colors.surface-panel}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.hairline-strong}"
+    rounded: "{rounded.lg}"
+    padding: "12px 16px"
+  ai-bubble-assistant:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    padding: "4px 0"
+  badge-running:
+    backgroundColor: "{colors.status-running-bg}"
+    textColor: "{colors.status-running}"
+    rounded: "{rounded.full}"
+    padding: "3px 10px"
+  badge-warning:
+    backgroundColor: "{colors.status-warning-bg}"
+    textColor: "{colors.status-warning}"
+    rounded: "{rounded.full}"
+    padding: "3px 10px"
+  badge-error:
+    backgroundColor: "{colors.status-error-bg}"
+    textColor: "{colors.status-error}"
+    rounded: "{rounded.full}"
+    padding: "3px 10px"
+  sunset-stripe-band:
+    background: "linear-gradient(90deg, {colors.primary-deep} 0%, {colors.primary} 30%, {colors.amber} 65%, {colors.sunshine} 85%, {colors.surface-cream} 100%)"
+    height: "6px"
+---
+
+## 1. Color Philosophy & Surface Hierarchy
+
+### Strictly Warm Dark Neutrals
+Cool blue-blacks and indigo-blacks (such as **Black Pearl** or **Corbeau**) are strictly forbidden. Every dark neutral uses warm carbon/espresso balance (`R ≥ G ≥ B`) so extended coding sessions feel grounded and low-glare, while `#FA520F` and `#FFB83E` pop with warmth.
+
+| Layer | Token | Hex | Role |
+|---|---|---|---|
+| **Layer 0 (Deepest)** | `surface-inset` | `#0D0C0B` | Terminal well, editor gutter, OTP & form inputs, bottom IDE status bar |
+| **Layer 1 (Canvas)** | `canvas` | `#121110` | Page background (Landing, Auth, Dashboard) and Code Editor canvas |
+| **Layer 2 (Shell)** | `surface-base` | `#171614` | IDE topbar, File Explorer sidebar, AI Chat sidebar, Dashboard header |
+| **Layer 3 (Cards)** | `surface-elevated` | `#1E1C1A` | Project cards, Auth panel, Pricing cards, Modal dialogs, Browser preview chrome |
+| **Layer 4 (Controls)** | `surface-panel` | `#262320` | Secondary buttons, active file tabs, AI tool trace cards, user chat bubbles |
+| **Layer 5 (Hover)** | `surface-hover` | `#2F2B27` | Tree row hover, dropdown item hover, table row hover |
+
+### Accent Restraint
+- **Signal Vermilion (`#FA520F`)**: Primary CTAs, active input focus rings, active tab top/bottom indicator, active AI streaming indicator, primary links.
+- **Sunset Amber (`#FFB83E`)**: Sandbox booting states, warning pills, AI reasoning badges, secondary editorial gradients.
+- **Warm Cream (`#FFF8E0`)**: Used strictly as an editorial inverse badge/CTA surface on Landing/Auth hero callouts and as the final stop of the **Sunset Stripe Band**.
+
+---
+
+## 2. Typography System
+
+- **Display (`PP Editorial Old` / fallback `Instrument Serif`, `Georgia`)**: Used exclusively for Landing hero headlines (`76px`), section openers (`52px`), and Auth split-panel statements (`40px`). Tight `1.04–1.12` line-height and `-1.5px` to `-0.5px` tracking.
+- **UI & Prose (`Inter`)**: Crisp, high-legibility geometric sans for dashboard cards, IDE toolbars, buttons, and chat prose (`13px–14px` base).
+- **Code & Logs (`JetBrains Mono`)**: Used in `FileViewer.jsx`, `Terminal.jsx`, `code-block.jsx`, `dev-logs`, package names, and sandbox URLs with tabular numerals (`font-variant-numeric: tabular-nums`).
+
+---
+
+## 3. Page & Surface Blueprints
+
+### Surface A: Landing Page (`/`)
+1. **Sticky Header (`64px`, `#171614/90` backdrop-blur)**:
+   - Left: Custom Vermilion-Amber mark + wordmark.
+   - Center: `Features`, `Architecture`, `Docs`, `Pricing`.
+   - Right: `Sign in` (ghost) + `Start Building` (`button-primary`, `#FA520F`).
+2. **Atmospheric Hero Band (`#121110` + Warm Radial Sunset Mesh)**:
+   - Subtle radial glow (`rgba(250, 82, 15, 0.20)` top-right fading through `rgba(255, 184, 62, 0.08)` into `#121110`).
+   - Eyebrow pill: `KUBERNETES SANDBOXES • AI AGENT ORCHESTRATION` (`micro-uppercase`, `#FFB83E`).
+   - Headline (`hero-display`): *"Prompt to running sandbox. In seconds."*
+   - Subtitle (`#C4BEB5`): *"Write, edit, install packages, and preview full-stack apps inside isolated cloud pods powered by an autonomous coding agent."*
+   - Dual CTAs: `Launch Workspace` (`button-primary`) + `Explore Sandbox Architecture` (`button-secondary`).
+   - **Hero Showcase**: Interactive mock of the 4-pane IDE (`#171614` frame, `1px solid rgba(247,244,238,0.12)`) showing File Tree + Syntax Code + AI Tool Trace (`editFile`, `installPackages`, `checkProject`) + Live Preview.
+3. **Code-Story Band (`#171614` inset section)**:
+   - Replicate-inspired 2-column narrative split: Left narrative steps (`01. Spin up Pod` → `02. AI Agent Tools` → `03. Live Preview Proxy`) + Right interactive `code-block.jsx` with language/endpoint tabs.
+4. **Architecture Bento Grid (`3-column`)**:
+   - Cards on `#1E1C1A` with `#262320` icon tiles (`icon-tile.jsx`):
+     - *Isolated K8s Pods* (`/start`, `/stop`, `/project/:id/sandbox`)
+     - *Real-time File Sync & Terminal* (`/list-files`, `/edit-file`, `/dev-logs`)
+     - *Autonomous Agent Loop* (`/invoke` with live tool traces)
+5. **Editorial Closing CTA & Signature Sunset Stripe**:
+   - Centered `#1E1C1A` banner with `PP Editorial Old` headline + `Create Free Account` button.
+   - Full-width **`sunset-stripe-band`** (`6px` glowing warm gradient bar `#CC3A05 → #FA520F → #FFB83E → #FFD06A → #FFF8E0`) separating the closing CTA from the `#0D0C0B` footer.
+
+---
+
+### Surface B: Auth Flow (`/login`, `/signup`, `/verify-otp`, `/forgot-password`, `/reset-password/:token`, `/oauth/callback`)
+- **Layout (`AuthLayout.jsx`)**: 2-column desktop split (`45%` editorial visual left / `55%` centered auth form right; stacks cleanly to 1-column on `< 1024px`).
+- **Left Editorial Panel (`#171614` + Sunset Mesh)**:
+  - Brand logo top-left, inspiring `PP Editorial Old` quote in the center, live micro-telemetry preview card (`"Pod #84a2 ready in 1.4s — Vite dev server listening"`), and bottom `sunset-stripe-band`.
+- **Right Auth Card (`auth-card`, `#1E1C1A`, max-width `440px`)**:
+  - **Login / Signup**:
+    - `GoogleAuthButton.jsx` at top (`#262320` surface, `1px solid hairline-strong`, full width `42px`) calling `GET /google` / `POST /google/token`.
+    - Hairline `"or continue with email"` divider.
+    - Inputs on `#0D0C0B` (`#FA520F` focus ring), inline Zod/express-validator error messages in `#F04438`.
+  - **Verify OTP (`VerifyOTPPage.jsx`)**:
+    - 6-digit segmented `input-otp.jsx` (`46×52px` slots on `#0D0C0B`).
+    - Auto-submits on 6th digit to `POST /verify-otp`.
+    - Resend button with 60s countdown calling `POST /resend-otp`.
+  - **Forgot / Reset Password**:
+    - `POST /forgot-password` confirmation state with mail-sent icon tile (`#FFB83E` tint) + `POST /reset-password/:token` strength indicator bar (`#F04438` → `#FFB83E` → `#34B87A`).
+  - **OAuth Callback (`OAuthCallbackPage.jsx`)**:
+    - Clean centered `SplashScreen.jsx` spinner in `#FA520F` exchanging tokens and calling `GET /me`.
+
+---
+
+### Surface C: Dashboard / Project Hub (`ProjectPicker.jsx`)
+- **Shell (`#121110` canvas, max-width `1280px`)**:
+  - **Topbar (`60px`, `#171614`)**: Brand mark, breadcrumb `Workspaces`, global `⌘K` project search input, and user avatar dropdown (`GET /me`, `POST /logout`).
+  - **Hero Action Bar**:
+    - Left: `heading-2` *"Your Sandboxes"* + active pod counter pill (`"2 Pods Running"` in `#34B87A` tint).
+    - Right: Filter pills (`All`, `Running`, `Stopped`) + `+ New Project` (`button-primary`, triggers `POST /project` modal with template selector).
+  - **Project Grid (3-col desktop, 2-col tablet, 1-col mobile)**:
+    - Each card (`#1E1C1A`, `1px solid hairline`, hover border `rgba(250,82,15,0.4)`):
+      - Header: Template icon tile (`#262320`) + Project Name + **Live Status Pill** (`GET /project/:id/sandbox`: pulsing green dot `Running`, amber `Starting`, muted `Stopped`).
+      - Body: Short description + framework tag + `Updated 12m ago` (`#8E877E`).
+      - Footer Actions:
+        - Primary: `Open IDE` (opens `/workspace/:id`, auto-triggers `POST /start` if stopped).
+        - Toggle: `Start` / `Stop` icon button (`POST /start` or `POST /stop` with loading spinner).
+        - Overflow Menu (`dropdown-menu.jsx`): `Rename / Edit` (`PATCH /project/:id`), `Download ZIP` (`GET /download`), `Delete Project` (`DELETE /project/:id` confirmed via `alert-dialog.jsx`).
+  - **Empty State (`empty.jsx`)**: Illustrated `#1E1C1A` dashed-border dropzone card with 3 one-click starter templates.
+
+---
+
+### Surface D: Coding IDE Workspace (`Workspace.jsx`, `AppLayout.jsx`)
+A high-density, `100dvh` (`overflow-hidden`) developer workspace designed to feel as responsive as Cursor/VS Code with warm dark ergonomics:
+
+1. **IDE Command Topbar (`48px`, `#171614`)**:
+   - Left: Home/Projects back button, Project Name (`GET /project/:id`), **Pod Status Pill** (`Running` / `Stopped` + one-click `Start`/`Stop` button).
+   - Center: **Quick Action Bar** — `Install Pkg` popover (`POST /install`), `Run Check` button (`POST /check` with pass/fail badge), `Download` (`GET /download`).
+   - Right: Layout visibility toggles (`Explorer`, `Terminal`, `AI Agent`, `Preview`) + User Menu.
+
+2. **Zone 1 — File Explorer & Search (`FileExplorer.jsx`, default `240px`)**:
+   - Segmented mini-tabs: `Files` (`GET /list-files`) | `Search` (`GET /search`).
+   - Quick toolbar icons: New File (`POST /create-files`), New Folder (`POST /folders`), Refresh.
+   - `tree.jsx` with `fileIconsMap.jsx` color-coded extensions, inline rename (`POST /rename`), and delete confirmation (`DELETE /files`).
+
+3. **Zone 2 — Code Editor + Bottom Diagnostics Drawer (`FileViewer.jsx` + `Terminal.jsx`)**:
+   - **Open Tabs Bar (`36px`, `#171614`)**: Active tab sits on `#121110` with a `2px` `#FA520F` top border; unsaved files show an amber dot (`#FFB83E`); Save action calls `PATCH /update-files` (or `POST /edit-file`).
+   - **Code Canvas (`#121110`)**: `48px` gutter on `#0D0C0B` (`#5E5850` line numbers, `#F7F4EE` active line number), warm syntax colors (`#FF7A45` keywords, `#FFD06A` strings, `#FFB83E` types).
+   - **Bottom Drawer (Resizable, default `220px`, `#0D0C0B`)**:
+     - Tabs: `Terminal` (`useTerminal.js`), `Dev Logs` (live stream from `GET /dev-logs`), `Checks` (formatted errors/warnings from `POST /check`), `Packages` (`POST /install` history).
+
+4. **Zone 3 — AI Agent & Live Preview (`AiChat.jsx` + `PreviewFrame.jsx`)**:
+   - Mode switcher in pane header: `Split` | `AI Agent` | `Live Preview`.
+   - **AI Agent Panel (`#171614`)**:
+     - Message scroller (`message-scroller.jsx`): User prompts in `#262320` cards; Assistant responses clean on canvas with inline `code-block.jsx` (copy + "Apply to file" buttons).
+     - **Structured Tool Trace (`trace.jsx`)**: Every tool invoked during `POST /invoke` (`listFiles`, `readFiles`, `editFile`, `createFiles`, `installPackages`, `checkProject`) renders as an interactive `#262320` collapsible row with status icon (`#FFB83E` running → `#34B87A` done / `#F04438` failed), file path badge, and latency.
+     - Prompt Composer (`#1E1C1A` floating dock at bottom): Auto-growing `textarea`, active file context chip (`@App.jsx`), and `#FA520F` Send (`⌘↵`) button.
+   - **Live Preview (`PreviewFrame.jsx`)**:
+     - Browser bar (`#1E1C1A`): Status dot, Sandbox proxy URL pill, Viewport switcher (`Desktop` / `Tablet` / `Mobile`), Reload, Open External.
+     - Preview Viewport: Crisp container rendering the running template app.
+
+5. **IDE Bottom Status Bar (`26px`, `#0D0C0B`)**:
+   - Left: Pod health (`Pod: Connected` in `#34B87A`) + active file path + cursor position.
+   - Right: Language mode, UTF-8, `Sync Agent: Active` indicator.
+
+---
+
+## 4. API-to-UI Action Matrix
+
+| Service | Endpoint | UI Component / Flow | Visual Feedback |
+|---|---|---|---|
+| **Auth** | `POST /signup`, `POST /login` | `SignupPage`, `LoginPage` | Button spinner, inline field error, redirect to OTP or Dashboard |
+| **Auth** | `POST /verify-otp`, `/resend-otp` | `VerifyOTPPage` (`input-otp.jsx`) | Auto-submit on 6th slot, 60s amber cooldown timer |
+| **Auth** | `POST /forgot-password`, `/reset-password/:token` | `ForgotPasswordPage`, `ResetPasswordPage` | Confirmation card, password strength meter |
+| **Auth** | `GET /google`, `/google/callback`, `POST /google/token` | `GoogleAuthButton`, `OAuthCallbackPage` | Full-screen `SplashScreen` exchange -> `/projects` |
+| **Auth** | `POST /refresh-token`, `GET /me`, `POST /logout` | `axios.instance.js`, `TopBar` user menu | Silent JWT refresh; avatar & email badge; session clear |
+| **Sandbox** | `POST /project`, `GET /project`, `GET /project/:id` | `ProjectPicker`, `Workspace` header | Optimistic skeleton cards (`skeleton.jsx`), create modal |
+| **Sandbox** | `PATCH /project/:id`, `DELETE /project/:id` | Project card menu + `alert-dialog.jsx` | Inline title update; destructive confirmation modal |
+| **Sandbox** | `GET /project/:id/sandbox`, `POST /start`, `/stop` | Project card badge, IDE Topbar toggle | Real-time status pill (`Running` / `Booting` / `Stopped`) |
+| **Files** | `GET /list-files`, `GET /search` | `FileExplorer` (`tree.jsx`) | Tree skeleton on boot; highlighted search line snippets |
+| **Files** | `GET /read-files`, `PATCH /update-files`, `POST /edit-file` | `FileViewer` | Tab loading state, dirty amber dot, `⌘S` save toast |
+| **Files** | `POST /create-files`, `/folders`, `/rename`, `DELETE /files` | `FileExplorer` inline input & context menu | Optimistic tree update + `alert-dialog` on delete |
+| **Files** | `GET /dev-logs`, `POST /install`, `POST /check`, `GET /download` | Bottom Drawer + IDE Topbar | Streaming terminal logs, pkg toast, error count badge, ZIP download |
+| **AI** | `POST /invoke` | `AiChat` (`bubble.jsx`, `trace.jsx`) | Streaming tokens + live tool-call trace cards + file tree invalidation |
+
+---
+
+## 5. Do's & Don'ts
+
+- **Do** keep all dark surfaces strictly warm (`#0D0C0B`, `#121110`, `#171614`, `#1E1C1A`, `#262320`).
+- **Do** use `1px solid rgba(247, 244, 238, 0.08)` hairlines to separate IDE panes instead of heavy drop shadows.
+- **Do** render every AI agent tool call via `trace.jsx` so users can inspect file edits and package installs clearly.
+- **Do** terminate marketing/auth brand panels with the `sunset-stripe-band` (`#FA520F → #FFB83E → #FFF8E0`).
+- **Don't** use **Black Pearl**, **Corbeau**, Tailwind `slate-*`, or any cool blue/navy dark color (`#041322`, `#0F172A`, `#111122`, etc.).
+- **Don't** use pure `#FFFFFF` for large body text on dark surfaces—always use Warm Bone (`#F7F4EE`) to prevent halation.
+- **Don't** make IDE buttons full pills (`9999px`); keep controls crisp at `6px–8px` (`rounded.sm` / `rounded.md`) and reserve `rounded.full` strictly for status badges and avatars.
