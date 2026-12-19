@@ -54,6 +54,7 @@ export async function buildModel(spec) {
         apiKey: config.apiKey(),
         temperature: 0.3,
         maxRetries: 0,
+        timeout: 45_000,  // add this
         maxTokens: env.maxOutputTokens,
         configuration: { baseURL: config.baseURL() },
     });
